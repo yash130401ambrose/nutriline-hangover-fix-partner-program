@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutriline · Hangover Fix — Partner Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#171221;
+    --night-2:#241a3a;
+    --paper:#FAF6EF;
+    --paper-2:#F2EBDD;
+    --ink:#221C2E;
+    --ink-soft:#5A5266;
+    --accent:#FF6A2B;
+    --accent-deep:#E8531A;
+    --mint:#23B486;
+    --line:#E3DACB;
+    --shadow:0 18px 50px -20px rgba(23,18,33,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:860px;margin:0 auto;background:var(--paper);box-shadow:var(--shadow)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(120% 90% at 85% -10%, rgba(255,106,43,.55) 0%, rgba(255,106,43,0) 55%),
+      radial-gradient(90% 70% at 10% 120%, rgba(35,180,134,.30) 0%, rgba(35,180,134,0) 60%),
+      linear-gradient(160deg, var(--night) 0%, var(--night-2) 100%);
+    color:#fff;
+    padding:44px 48px 48px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:soft-light;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  .hero>*{position:relative;z-index:1}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px}
+  .wordmark{font-weight:800;letter-spacing:.22em;font-size:13px;text-transform:uppercase}
+  .wordmark span{color:var(--accent)}
+  .yearpill{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    border:1px solid rgba(255,255,255,.32);padding:6px 13px;border-radius:100px;color:rgba(255,255,255,.85)
+  }
+  .kicker{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:900;font-size:clamp(46px,8vw,76px);
+    line-height:.92;letter-spacing:-.02em;margin-bottom:20px
+  }
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:17px;max-width:30em;color:rgba(255,255,255,.82);font-weight:400}
+  .lede b{color:#fff;font-weight:600}
+
+  /* ---------- VALUE STRIP ---------- */
+  .props{display:grid;grid-template-columns:repeat(4,1fr);background:var(--night-2);color:#fff}
+  .prop{padding:22px 20px;border-right:1px solid rgba(255,255,255,.10)}
+  .prop:last-child{border-right:none}
+  .prop .big{font-family:'Fraunces',serif;font-weight:600;font-size:27px;color:var(--accent);line-height:1}
+  .prop .lbl{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:8px;line-height:1.35}
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:42px 48px}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-deep);font-weight:700;margin-bottom:8px}
+  .section h2{font-family:'Fraunces',serif;font-weight:600;font-size:30px;letter-spacing:-.01em;margin-bottom:6px}
+  .section .sub{color:var(--ink-soft);max-width:48em;margin-bottom:26px;font-size:14.5px}
+
+  /* ---------- TABLE ---------- */
+  .slabs{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+  .slabs thead th{
+    text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:700;padding:0 16px 12px;border-bottom:2px solid var(--ink)
+  }
+  .slabs thead th.num,.slabs td.num{text-align:right}
+  .slabs tbody td{padding:16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tier{font-weight:700;font-size:15px}
+  .tier small{display:block;font-weight:500;color:var(--ink-soft);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+  .num{font-variant-numeric:tabular-nums}
+  .pct{color:var(--mint);font-weight:700}
+  .anchor td{background:linear-gradient(90deg,rgba(255,106,43,.12),rgba(255,106,43,.05));border-bottom:1px solid var(--line)}
+  .anchor .tier{color:var(--accent-deep)}
+  .anchor .tier small{color:var(--accent-deep);opacity:.8}
+  .tag-best{display:inline-block;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;margin-left:8px;vertical-align:middle}
+  .tablenote{font-size:12.5px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+
+  /* ---------- PRICE REFERENCE ---------- */
+  .priceref{background:var(--paper-2);border-radius:14px;padding:26px 28px;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .priceref .col{flex:1;min-width:150px}
+  .priceref .l{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:6px}
+  .priceref .v{font-family:'Fraunces',serif;font-size:28px;font-weight:600}
+  .priceref .struck{text-decoration:line-through;color:var(--ink-soft);font-weight:400}
+  .priceref .arrow{font-size:24px;color:var(--accent);font-weight:700}
+  .priceref .v small{font-family:'Hanken Grotesk';font-size:13px;color:var(--ink-soft);font-weight:500;display:block;margin-top:2px}
+
+  /* ---------- TERMS ---------- */
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .term{background:var(--paper);padding:20px 22px}
+  .term .tn{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .term .tnum{font-family:'Fraunces',serif;font-weight:600;color:var(--accent);font-size:15px}
+  .term h3{font-size:14px;font-weight:700;letter-spacing:.01em}
+  .term p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+  /* ---------- CTA ---------- */
+  .cta{background:linear-gradient(160deg,var(--night),var(--night-2));color:#fff;padding:40px 48px}
+  .cta h2{font-family:'Fraunces',serif;font-weight:600;font-size:28px;color:#fff;margin-bottom:8px}
+  .cta p{color:rgba(255,255,255,.78);max-width:34em;margin-bottom:24px;font-size:14.5px}
+  .contact{display:flex;gap:34px;flex-wrap:wrap}
+  .contact .ci .l{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .contact .ci .v{font-size:15px;font-weight:600}
+  .footnote{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.5}
+
+  /* ---------- ANIM ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero .kicker,.hero h1,.hero .lede{animation:rise .7s both}
+  .hero h1{animation-delay:.08s}.hero .lede{animation-delay:.16s}
+
+  @media(max-width:680px){
+    .hero,.section,.cta{padding-left:26px;padding-right:26px}
+    .props{grid-template-columns:1fr 1fr}
+    .prop:nth-child(2){border-right:none}
+    .prop:nth-child(1),.prop:nth-child(2){border-bottom:1px solid rgba(255,255,255,.10)}
+    .terms{grid-template-columns:1fr}
+    .slabs{font-size:12.5px}
+    .slabs td,.slabs th{padding-left:9px;padding-right:9px}
+  }
+  @media print{
+    .sheet{box-shadow:none;max-width:100%}
+    .section,.cta,.hero{padding-top:26px;padding-bottom:26px}
+    .term,tr,.priceref{page-break-inside:avoid}
+    .cta{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="brandbar">
+      <div class="wordmark">NUTRI<span>LINE</span></div>
+      <div class="yearpill">Trade Partnership · 2026</div>
+    </div>
+    <div class="kicker">Club &amp; Retail Stockist Program</div>
+    <h1>Hangover<br><em>Fix.</em></h1>
+    <p class="lede">The morning-after they didn't plan for — <b>sorted in one shot.</b> A pure impulse buy that sells itself at the bar and the counter, with margins built to make stocking it a no-brainer.</p>
+  </header>
+
+  <!-- VALUE STRIP -->
+  <div class="props">
+    <div class="prop"><div class="big">up to 50%</div><div class="lbl">Margin on every unit you move</div></div>
+    <div class="prop"><div class="big">₹80</div><div class="lbl">Earned per pack at the top tier</div></div>
+    <div class="prop"><div class="big">Zero</div><div class="lbl">Education needed — it's an impulse buy</div></div>
+    <div class="prop"><div class="big">Full</div><div class="lbl">POS kit &amp; activation support</div></div>
+  </div>
+
+  <!-- SLAB STRUCTURE -->
+  <section class="section">
+    <div class="eyebrow">The Numbers</div>
+    <h2>Slab-wise margin structure</h2>
+    <p class="sub">Your buy price drops as your order grows. Margins below are calculated on the <b>₹160 street price</b>. Your slab is set by each order's quantity — reorder bigger, earn more.</p>
+
+    <table class="slabs">
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th class="num">Order qty</th>
+          <th class="num">Your buy price</th>
+          <th class="num">Margin / unit</th>
+          <th class="num">Margin %</th>
+          <th class="num">If sold @ ₹200*</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tier">Starter<small>Trial</small></td>
+          <td class="num">up to 50</td>
+          <td class="num">₹120</td>
+          <td class="num">₹40</td>
+          <td class="num pct">25%</td>
+          <td class="num">₹80</td>
+        </tr>
+        <tr>
+          <td class="tier">Standard</td>
+          <td class="num">51 – 150</td>
+          <td class="num">₹105</td>
+          <td class="num">₹55</td>
+          <td class="num pct">34%</td>
+          <td class="num">₹95</td>
+        </tr>
+        <tr>
+          <td class="tier">Growth</td>
+          <td class="num">151 – 350</td>
+          <td class="num">₹90</td>
+          <td class="num">₹70</td>
+          <td class="num pct">44%</td>
+          <td class="num">₹110</td>
+        </tr>
+        <tr class="anchor">
+          <td class="tier">Anchor<small>Best value</small></td>
+          <td class="num">350+</td>
+          <td class="num">₹80</td>
+          <td class="num">₹80</td>
+          <td class="num pct">50%</td>
+          <td class="num">₹120</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="tablenote">*On-premise clubs &amp; bars may sell up to the printed MRP of ₹200 as a captive impulse venue — that's extra headroom on top of the margins shown. Retail partners sell at ₹160 for parity with our website.</p>
+  </section>
+
+  <!-- PRICE REFERENCE -->
+  <section class="section" style="padding-top:0">
+    <div class="priceref">
+      <div class="col">
+        <div class="l">Printed MRP</div>
+        <div class="v struck">₹200</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <div class="l">Company discount</div>
+        <div class="v">20%<small>standing offer</small></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="col">
+        <div class="l">Selling price</div>
+        <div class="v" style="color:var(--accent-deep)">₹160<small>matches gonutriline.com</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="section" style="padding-top:8px">
+    <div class="eyebrow">The Fine Print</div>
+    <h2>Partnership terms</h2>
+    <p class="sub">Straightforward, no surprises. Built so you can come in light and scale as the product proves itself on your shelf.</p>
+
+    <div class="terms">
+      <div class="term"><div class="tn"><span class="tnum">01</span><h3>Order &amp; MOQ</h3></div><p>First order minimum 24 units (one carton) to get on shelf. Reorders any size — your slab is set by that order's quantity.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">02</span><h3>Margin mechanism</h3></div><p>Delivered as an off-invoice trade discount on a GST tax invoice — not a cash payout. Clean for your books.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">03</span><h3>Payment</h3></div><p>New partners on advance. After 2–3 clean cycles, 15-day credit opens up for Growth &amp; Anchor accounts.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">04</span><h3>Pricing discipline</h3></div><p>Retail sells at ₹160 (web parity); on-premise clubs up to ₹200. No selling below ₹160 — protects every partner.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">05</span><h3>Freight</h3></div><p>Free delivery on Growth and Anchor orders (151+ units). Below that, freight is borne or split by arrangement.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">06</span><h3>Returns &amp; expiry</h3></div><p>No returns on sold stock; FIFO rotation required. Near-expiry buyback or replacement for Anchor partners.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">07</span><h3>Marketing support</h3></div><p>POS kit — counter display, danglers, table tents — on every tier. Co-branded weekend activations for Anchor.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">08</span><h3>Exclusivity</h3></div><p>Optional venue or area exclusivity for Anchor partners, in exchange for committed monthly volume and no competing hangover SKUs.</p></div>
+      <div class="term"><div class="tn"><span class="tnum">09</span><h3>Term &amp; review</h3></div><p>3-month initial term. Slab reviewed against actual offtake and moved up — or down — based on what you move.</p></div>
+      <div class="term" style="background:linear-gradient(160deg,var(--paper-2),var(--paper))"><div class="tn"><span class="tnum">★</span><h3>Onboarding</h3></div><p>Sign, place your first carton, and the POS kit ships with your stock. Live on shelf within the week.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Let's get Hangover Fix on your shelf.</h2>
+    <p>Pick your starting tier, place a trial carton, and see how fast it moves. Reach out and we'll set you up.</p>
+    <div class="contact">
+      <div class="ci"><div class="l">Contact</div><div class="v">Riya Anand<div style="font-size:12px;color:rgba(255,255,255,.6);font-weight:500;margin-top:2px">Brand Partnerships</div></div></div>
+      <div class="ci"><div class="l">Phone</div><div class="v">+91 82919 32576</div></div>
+      <div class="ci"><div class="l">Email</div><div class="v">riya@gonutriline.com</div></div>
+      <div class="ci"><div class="l">Web</div><div class="v">gonutriline.com</div></div>
+    </div>
+    <p class="footnote">Nutriline · Hangover Fix Trade Partnership Program. Prices and margins shown are indicative for the 2026 program and exclude applicable GST unless stated. Printed MRP ₹200; effective selling price ₹160 under standing company discount. Terms subject to a signed partnership agreement.</p>
+  </section>
+
+</div>
+</body>
+</html>
